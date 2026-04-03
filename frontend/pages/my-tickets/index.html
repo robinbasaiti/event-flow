@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Tickets - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<link rel="stylesheet" href="/pages/my-tickets/my-tickets.css">
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/my-tickets/my-tickets.js" defer></script>
+</head>
+<body class="tickets-page">
+	<div class="page-wrap page-wrap--medium">
+		<section class="page-intro page-intro--split">
+			<div class="page-header">
+				<div class="page-kicker">My tickets</div>
+				<h1>Your digital passes.</h1>
+				<p>Every booked ticket, presented with clear details and a QR code ready for the door.</p>
+			</div>
+			<aside class="page-summary-card">
+				<div class="page-summary-label">Pass details</div>
+				<div class="page-summary-title">What each ticket keeps visible</div>
+				<div class="page-summary-list">
+					<div class="page-summary-item">
+						<strong>Event timing</strong>
+						<span>Start and end details stay easy to scan before arrival.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Ticket identity</strong>
+						<span>Each pass keeps its code and booking state clearly labeled.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>QR access</strong>
+						<span>The validation code stays visible without visual clutter.</span>
+					</div>
+				</div>
+			</aside>
+		</section>
+
+		<div id="message" class="alert alert-info hidden mb-5"></div>
+		<div id="ticketsContainer" class="tickets-board"></div>
+	</div>
+
+	<div id="qrModal" class="ticket-qr-modal hidden" aria-hidden="true">
+		<div class="ticket-qr-modal__backdrop" data-close-qr-modal></div>
+		<div class="ticket-qr-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+			<div class="ticket-qr-modal__header">
+				<div>
+					<div class="ticket-qr-modal__kicker">QR pass</div>
+					<h2 id="qrModalTitle" class="ticket-qr-modal__title">Ticket QR</h2>
+				</div>
+				<button class="btn btn--ghost btn--sm" type="button" data-close-qr-modal>Close</button>
+			</div>
+			<div class="ticket-qr-modal__body">
+				<div class="ticket-qr-modal__frame">
+					<img id="qrModalImage" alt="Larger ticket QR code">
+				</div>
+				<p id="qrModalCode" class="ticket-qr-modal__code"></p>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

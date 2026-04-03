@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Sign In - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/login/login.js" defer></script>
+</head>
+<body>
+	<div class="auth-page">
+		<div class="auth-shell">
+			<section class="auth-intro">
+				<div>
+					<a href="/" class="auth-brand">
+						<span class="auth-brand-icon">EF</span>
+						<span>Event Flow</span>
+					</a>
+					<div class="auth-kicker mt-6">Return to your workspace</div>
+					<h1 class="auth-display-title">A calmer way to run events.</h1>
+					<p class="auth-copy">Sign in to manage events, digital passes, and check-in from one refined interface.</p>
+				</div>
+
+				<div class="auth-note-list">
+					<div class="auth-note-item">
+						<strong>One connected workflow</strong>
+						<span>Publishing, booking, and validation stay aligned without extra tools.</span>
+					</div>
+					<div class="auth-note-item">
+						<strong>Role-based clarity</strong>
+						<span>Organizers, attendees, and validators each see a focused surface.</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="auth-card">
+				<div class="auth-card-kicker">Sign in</div>
+				<h2 class="auth-heading">Welcome back</h2>
+				<p class="auth-subheading">Use your account details to continue into Event Flow.</p>
+
+				<div id="message" class="alert alert-info hidden mb-5"></div>
+
+				<form id="loginForm" class="auth-form">
+					<div class="form-group">
+						<label class="form-label" for="email">Email address</label>
+						<input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="password">Password</label>
+						<input class="form-input" id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+					</div>
+
+					<button class="btn btn--primary btn--full" id="loginButton" type="submit">Sign in</button>
+				</form>
+
+				<div class="auth-footer">
+					Need an account? <a href="/register">Create one</a>
+				</div>
+			</section>
+		</div>
+	</div>
+</body>
+</html>

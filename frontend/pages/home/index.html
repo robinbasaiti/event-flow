@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Events - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/home/home.js" defer></script>
+</head>
+<body>
+	<div class="page-wrap">
+		<section class="page-intro page-intro--split">
+			<div class="page-header">
+				<div class="page-kicker">Browse events</div>
+				<h1>Reserve your next pass.</h1>
+				<p>Published events, clear pricing, and fast booking in one quiet flow.</p>
+			</div>
+			<aside class="page-summary-card">
+				<div class="page-summary-label">At a glance</div>
+				<div class="page-summary-title">What stays consistent</div>
+				<div class="page-summary-list">
+					<div class="page-summary-item">
+						<strong>One pass per attendee</strong>
+						<span>Booking stays simple and duplicate reservations are prevented.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>QR issued instantly</strong>
+						<span>Your ticket is ready as soon as the booking completes.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Cleaner arrival</strong>
+						<span>Validators can confirm entry in seconds at the venue.</span>
+					</div>
+				</div>
+			</aside>
+		</section>
+
+		<div id="message" class="alert alert-info hidden mb-5"></div>
+
+		<div class="events-page-stack">
+			<div id="bookingResult" class="booking-result hidden" aria-live="polite">
+				<div class="booking-result-header">
+					<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+					<div class="booking-result-header-copy">
+						<p class="booking-result-kicker">Reservation confirmed</p>
+						<h3>Your pass is ready</h3>
+						<p class="booking-result-subtitle">Keep this QR ticket close for arrival. You can also return to it later from My Tickets.</p>
+					</div>
+				</div>
+				<div class="booking-result-body">
+					<div class="booking-result-main">
+						<div class="booking-result-event-block">
+							<span class="booking-result-label">Event</span>
+							<h4 id="bookingEventTitle"></h4>
+						</div>
+						<div class="booking-result-meta-grid">
+							<div class="booking-result-meta-card">
+								<span class="booking-result-label">Ticket code</span>
+								<code id="bookingTicketCode"></code>
+							</div>
+							<div class="booking-result-meta-card">
+								<span class="booking-result-label">Status</span>
+								<div id="bookingStatus"></div>
+							</div>
+						</div>
+						<p class="booking-result-note">Present this QR code at entry for a faster check-in experience.</p>
+					</div>
+					<div class="booking-ticket-preview">
+						<div class="booking-ticket-preview-head">
+							<span class="booking-ticket-brand">Event Flow pass</span>
+							<span class="booking-ticket-caption">Admit one</span>
+						</div>
+						<div class="booking-qr" id="bookingQrBox">
+							<img id="bookingQrImg" alt="Ticket QR code">
+						</div>
+						<p class="booking-ticket-footer">Issued instantly after booking</p>
+					</div>
+				</div>
+			</div>
+
+			<div id="eventsContainer"></div>
+		</div>
+	</div>
+</body>
+</html>

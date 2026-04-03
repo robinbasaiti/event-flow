@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Create Account - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/register/register.js" defer></script>
+</head>
+<body>
+	<div class="auth-page">
+		<div class="auth-shell">
+			<section class="auth-intro">
+				<div>
+					<a href="/" class="auth-brand">
+						<span class="auth-brand-icon">EF</span>
+						<span>Event Flow</span>
+					</a>
+					<div class="auth-kicker mt-6">Create your account</div>
+					<h1 class="auth-display-title">Start with a clean event workflow.</h1>
+					<p class="auth-copy">Join Event Flow to publish events, reserve tickets, or validate entry with a calmer operating experience.</p>
+				</div>
+
+				<div class="auth-note-list">
+					<div class="auth-note-item">
+						<strong>For organizers</strong>
+						<span>Create events, monitor bookings, and keep attendee records orderly.</span>
+					</div>
+					<div class="auth-note-item">
+						<strong>For attendees and validators</strong>
+						<span>Reserve one pass per event or move through check-in with clear, immediate validation states.</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="auth-card">
+				<div class="auth-card-kicker">Create account</div>
+				<h2 class="auth-heading">Set up your profile</h2>
+				<p class="auth-subheading">Choose your role and get into Event Flow in a few moments.</p>
+
+				<div id="message" class="alert alert-info hidden mb-5"></div>
+
+				<form id="registerForm" class="auth-form">
+					<div class="form-group">
+						<label class="form-label" for="fullName">Full name</label>
+						<input class="form-input" id="fullName" name="fullName" type="text" placeholder="Your full name" required autocomplete="name">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="email">Email address</label>
+						<input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="password">Password</label>
+						<input class="form-input" id="password" name="password" type="password" placeholder="Create a password" required autocomplete="new-password">
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label class="form-label" for="phone">Phone <span style="font-weight: 500; color: var(--text-muted);">(optional)</span></label>
+							<input class="form-input" id="phone" name="phone" type="tel" placeholder="+1 555 0100" autocomplete="tel">
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="role">Role</label>
+							<select class="form-select" id="role" name="role" required>
+								<option value="Attendee">Attendee</option>
+								<option value="Organizer">Organizer</option>
+								<option value="Validator">Validator</option>
+							</select>
+						</div>
+					</div>
+
+					<button class="btn btn--primary btn--full" id="registerButton" type="submit">Create account</button>
+				</form>
+
+				<div class="auth-footer">
+					Already have an account? <a href="/login">Sign in</a>
+				</div>
+			</section>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ticket Scanner - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<link rel="stylesheet" href="/pages/scanner/scanner.css">
+	<script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js" defer></script>
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/scanner/scanner.js" defer></script>
+</head>
+<body class="scanner-page">
+	<div class="page-wrap page-wrap--medium">
+		<section class="page-intro page-intro--split">
+			<div class="page-header">
+				<div class="page-kicker">Check-in console</div>
+				<h1>Validate entry with confidence.</h1>
+				<p>Use live scanning or manual code entry, then review the latest decision and recent activity in one professional surface.</p>
+			</div>
+			<aside class="page-summary-card">
+				<div class="page-summary-label">Validator mode</div>
+				<div class="page-summary-title">Everything needed at the door</div>
+				<div class="page-summary-list">
+					<div class="page-summary-item">
+						<strong>Live camera scanning</strong>
+						<span>Start and stop the reader when the line opens or closes.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Manual fallback</strong>
+						<span>Damaged or unavailable QR codes can still be checked cleanly.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Clear result states</strong>
+						<span>Each scan returns an immediate and readable admission decision.</span>
+					</div>
+				</div>
+			</aside>
+		</section>
+
+		<div class="validator-layout">
+			<div class="validator-main">
+				<div class="card">
+					<div class="card-section">
+						<div class="card-section-header">
+							<div>
+								<h2>Live scanner</h2>
+								<p class="validator-section-copy">Turn on the camera to validate passes at the point of entry.</p>
+							</div>
+						</div>
+
+						<div class="scanner-console">
+							<div id="scannerStatusPanel" class="scanner-status-panel scanner-status-panel--idle">
+								<div class="scanner-status-copy">
+									<p class="scanner-status-label">Scanner status</p>
+									<h3 id="scannerStatusState">Idle</h3>
+									<p id="scannerStatusText">Camera is off. Start the scanner or use manual entry below.</p>
+								</div>
+								<div class="scanner-status-actions">
+									<button class="btn btn--primary" id="startButton" type="button">
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+										Start scanner
+									</button>
+									<button class="btn btn--secondary" id="stopButton" type="button" disabled>
+										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+										Stop scanner
+									</button>
+								</div>
+							</div>
+
+							<div class="scanner-viewport-shell">
+								<p id="scannerViewportHint" class="scanner-viewport-hint">Start the scanner to activate the camera and begin validating tickets.</p>
+								<div class="scanner-viewport" id="scannerContainer">
+									<div id="qr-reader"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mt-5">
+					<div class="card-section">
+						<div class="card-section-header">
+							<div>
+								<h2>Manual validation</h2>
+								<p class="validator-section-copy">Use a ticket code when the camera is unavailable or the QR is damaged.</p>
+							</div>
+						</div>
+
+						<form id="manualForm" class="validator-manual-form">
+							<div class="form-group">
+								<label class="form-label" for="manualTicketCode">Ticket code</label>
+								<input
+									class="form-input"
+									id="manualTicketCode"
+									name="manualTicketCode"
+									type="text"
+									placeholder="Paste or enter ticket code"
+									autocomplete="off"
+									spellcheck="false"
+									required
+								>
+								<p class="form-hint">Manual entry uses the same validation endpoint as QR scanning.</p>
+							</div>
+							<button class="btn btn--primary" id="manualValidateButton" type="submit">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+								Validate ticket
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+
+			<div class="validator-sidebar">
+				<div class="card">
+					<div class="card-section">
+						<div class="card-section-header">
+							<div>
+								<h2>Current decision</h2>
+								<p class="validator-section-copy">The latest validation result, ticket identity, and scan time.</p>
+							</div>
+						</div>
+						<div id="resultPanel" class="scan-result-panel scan-result-panel--idle">
+							<div class="scan-result-top">
+								<div class="scan-result-heading">
+									<span id="resultState" class="scan-result-state">Idle</span>
+									<h3 id="resultSummary" class="scan-result-summary">Ready for the next validation</h3>
+									<p id="resultMessage" class="scan-result-message">Start the camera or enter a ticket code manually to validate access.</p>
+								</div>
+							</div>
+							<div class="scan-result-grid">
+								<div class="scan-result-meta-card">
+									<span class="scan-result-meta-label">Ticket code</span>
+									<span id="resultTicketCode" class="scan-result-meta-value">--</span>
+								</div>
+								<div class="scan-result-meta-card">
+									<span class="scan-result-meta-label">Attendee</span>
+									<span id="resultAttendee" class="scan-result-meta-value">--</span>
+								</div>
+								<div class="scan-result-meta-card">
+									<span class="scan-result-meta-label">Event</span>
+									<span id="resultEventTitle" class="scan-result-meta-value">--</span>
+								</div>
+								<div class="scan-result-meta-card">
+									<span class="scan-result-meta-label">Scanned time</span>
+									<span id="resultScannedAt" class="scan-result-meta-value">--</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mt-5">
+					<div class="card-section">
+						<div class="card-section-header">
+							<div>
+								<h2>Recent activity</h2>
+								<p class="validator-section-copy">The latest validation attempts from this session.</p>
+							</div>
+						</div>
+						<div id="recentScansContainer"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

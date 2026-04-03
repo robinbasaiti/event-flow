@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Dashboard - Event Flow</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/shared/styles.css">
+	<script src="/shared/app.js" defer></script>
+	<script src="/pages/organizer-dashboard/organizer-dashboard.js" defer></script>
+</head>
+<body class="organizer-dashboard-page">
+	<div class="page-wrap page-wrap--dashboard">
+		<section class="page-intro page-intro--split">
+			<div class="page-header">
+				<div class="page-kicker">Organizer dashboard</div>
+				<h1>Run events with clarity.</h1>
+				<p>Create new events, review bookings, and keep attendee records structured in one workspace.</p>
+			</div>
+			<aside class="page-summary-card">
+				<div class="page-summary-label">Organizer flow</div>
+				<div class="page-summary-title">Designed for deliberate management</div>
+				<div class="page-summary-list">
+					<div class="page-summary-item">
+						<strong>Publish with structure</strong>
+						<span>Title, timing, venue, capacity, and price all stay in one form.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Track demand quickly</strong>
+						<span>See bookings, remaining seats, and attendee records per event.</span>
+					</div>
+					<div class="page-summary-item">
+						<strong>Keep records readable</strong>
+						<span>Attendee lists remain clean enough for real operational use.</span>
+					</div>
+				</div>
+			</aside>
+		</section>
+
+		<div id="message" class="alert alert-info hidden mb-5"></div>
+
+		<div class="dashboard-top-row">
+			<div class="card dashboard-profile-card">
+				<div class="card-section">
+					<div class="card-section-header">
+						<h2>Profile</h2>
+					</div>
+					<div id="profileContainer"></div>
+				</div>
+			</div>
+
+			<div class="card dashboard-form-card">
+				<div class="card-section">
+					<div class="card-section-header">
+						<div>
+							<h2>Create event</h2>
+							<p class="section-subtitle">Publish a new event with the details attendees need.</p>
+						</div>
+					</div>
+
+					<form id="createForm">
+						<div class="form-group">
+							<label class="form-label" for="title">Event title</label>
+							<input class="form-input" id="title" name="title" type="text" placeholder="Spring Tech Meetup 2026" required>
+						</div>
+
+						<div class="form-group">
+							<label class="form-label" for="description">Description</label>
+							<textarea class="form-textarea" id="description" name="description" rows="3" placeholder="Share the purpose, format, or atmosphere attendees can expect."></textarea>
+						</div>
+
+						<div class="form-group">
+							<label class="form-label" for="location">Location</label>
+							<input class="form-input" id="location" name="location" type="text" placeholder="Convention Center, Kigali" required>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label class="form-label" for="startDatetime">Start</label>
+								<input class="form-input" id="startDatetime" name="startDatetime" type="datetime-local" required>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="endDatetime">End</label>
+								<input class="form-input" id="endDatetime" name="endDatetime" type="datetime-local" required>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label class="form-label" for="capacity">Capacity</label>
+								<input class="form-input" id="capacity" name="capacity" type="number" min="1" placeholder="100" required>
+								<p class="form-hint">Total seats available for booking</p>
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="price">Ticket price ($)</label>
+								<input class="form-input" id="price" name="price" type="number" min="0" step="0.01" placeholder="0.00" required>
+								<p class="form-hint">Use 0.00 for a free event</p>
+							</div>
+						</div>
+
+						<button class="btn btn--primary" id="createButton" type="submit">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+							Publish event
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="card dashboard-events-card mt-6">
+			<div class="card-section">
+				<div class="card-section-header">
+					<div>
+						<h2>My events</h2>
+						<p class="section-subtitle">Booking totals, remaining capacity, and attendee lists for each event you own.</p>
+					</div>
+					<button class="btn btn--secondary btn--sm" id="refreshButton" type="button">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+						Refresh list
+					</button>
+				</div>
+				<div id="eventsContainer"></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
